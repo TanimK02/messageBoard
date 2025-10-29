@@ -61,6 +61,8 @@ app.use((err, req, res, next) => {
     console.error(err);
     res.status(500).render('500');
 })
+app.keepAliveTimeout = 61 * 1000;
+app.headersTimeout = 65 * 1000;
 app.listen(10000, '0.0.0.0', () => {
     console.log("Server is running on http://localhost:10000/users/sign-up");
 });
