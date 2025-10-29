@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up Form</title>
+    <link rel="stylesheet" href="/signUpIn.css">
+    <%- include ('notoSans') %>
+</head>
+
+<body>
+    <nav>
+        <div>
+            <div class="logo">
+
+            </div>
+            <h1>MessageHub</h1>
+        </div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/users/sign-up">Sign Up</a>
+            <a href="/users/login">Log In</a>
+        </div>
+    </nav>
+    <main>
+        <div class="formContainer">
+            <% function errorClassFor(param) { if (!locals.errors) return '' ; const e=errors.find(x=> x.path ===
+                param.trim());
+                return e ? `error` : '';
+                }
+                %>
+                <% function errorText(param, initialVal) { if (!locals.errors) return `${initialVal}` ; const
+                    e=errors.find(x=>
+                    x.path ===
+                    param);
+                    return e ? `${e.msg}` : `${initialVal}`;
+                    }
+                    %>
+                    <h2>Log In</h2>
+                    <form action="/users/login" method="POST">
+                        <p>Username</p>
+                        <div class="inputWrapper">
+                            <input type="text" name="username" placeholder=" " required>
+                            <span class="<%= errorClassFor(" username") %>">
+                                <%= errorText("username", "Enter your username" ) %>
+                            </span>
+
+                        </div>
+                        <p>Password</p>
+                        <div class="inputWrapper">
+                            <input type="password" name="password" placeholder=" " required>
+                            <span class="<%= errorClassFor(" password") %>">
+                                <%= errorText("password", "Enter Your Password" ) %>
+                            </span>
+
+                        </div>
+                        <button class="singUpButton" type="submit">Sign In</button>
+                    </form>
+        </div>
+</body>
+
+</html>
+<script>
+    let textContent = ["Enter Your username", "Enter your password"];
+    document.querySelectorAll("span").forEach((element, index) => {
+        console.log(element.parentElement);
+        element.parentElement.onclick = () => {
+            element.textContent = textContent[index];
+            element.classList.remove('error');
+        }
+    });
+</script>

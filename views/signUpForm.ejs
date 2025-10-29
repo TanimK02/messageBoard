@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up Form</title>
+    <link rel="stylesheet" href="/signUpIn.css">
+    <%- include ('notoSans') %>
+</head>
+
+<body>
+    <nav>
+        <div>
+            <div class="logo">
+
+            </div>
+            <h1>MessageHub</h1>
+        </div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/users/sign-up">Sign Up</a>
+            <a href="/users/login">Log In</a>
+        </div>
+    </nav>
+    <main>
+        <div class="formContainer">
+            <% function errorClassFor(param) { if (!locals.errors) return '' ; const e=errors.find(x=> x.path ===
+                param.trim());
+                return e ? `error` : '';
+                }
+                %>
+                <% function errorText(param, initialVal) { if (!locals.errors) return `${initialVal}` ; const
+                    e=errors.find(x=>
+                    x.path ===
+                    param);
+                    return e ? `${e.msg}` : `${initialVal}`;
+                    }
+                    %>
+                    <h2>Sign up to see posts from other members and make your own.</h2>
+                    <form action="/users/sign-up" method="POST">
+                        <div class="inputWrapper">
+                            <input type="text" name="firstName" placeholder=" " required>
+                            <span class="<%= errorClassFor(" firstName") %>">
+                                <%= errorText("firstName", "First Name" ) %>
+                            </span>
+
+                        </div>
+                        <div class="inputWrapper">
+                            <input type="text" name="lastName" placeholder=" " required>
+                            <span class="<%= errorClassFor(" lastName ") %>">
+                                <%= errorText("lastName", "Last Name" ) %>
+                            </span>
+
+                        </div>
+                        <div class="inputWrapper">
+                            <input type="text" name="username" placeholder=" " required>
+                            <span class="<%= errorClassFor(" username") %>">
+                                <%= errorText("username", "Username" ) %>
+                            </span>
+
+                        </div>
+                        <div class="inputWrapper">
+                            <input type="password" name="password" placeholder=" " required>
+                            <span class="<%= errorClassFor(" password") %>">
+                                <%= errorText("password", "Password" ) %>
+                            </span>
+
+                        </div>
+                        <button class="singUpButton" type="submit">Sign Up</button>
+                    </form>
+        </div>
+</body>
+
+</html>
+<script>
+    let textContent = ["First Name", "Last Name", "Username", "Password"];
+    document.querySelectorAll("span").forEach((element, index) => {
+        console.log(element.parentElement);
+        element.parentElement.onclick = () => {
+            element.textContent = textContent[index];
+            element.classList.remove('error');
+        }
+    });
+</script>

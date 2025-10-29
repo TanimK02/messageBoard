@@ -1,0 +1,26 @@
+<nav>
+    <div>
+        <div class="logo">
+
+        </div>
+        <h1>MessageHub</h1>
+    </div>
+    <div>
+        <a href="/">Home</a>
+        <% if (locals.user) { %>
+            <a href="/posts/create">Create Post</a>
+            <% } %>
+                <% if (locals.user) { %>
+                    <a href="/users/privileges">Privileges</a>
+                    <% } %>
+                        <% if (locals.user) { %>
+                            <a href="/users/logout">Log Out</a>
+                            <% } %>
+                                <% if (!locals.user) { %>
+                                    <a href="/users/sign-up">Sign Up</a>
+                                    <% } %>
+                                        <% if (!locals.user) { %>
+                                            <a href="/users/login">Login</a>
+                                            <% } %>
+    </div>
+</nav>

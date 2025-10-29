@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post</title>
+    <%- include ('notoSans') %>
+        <link rel="stylesheet" href="/nav.css">
+        <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+    <%- include('nav') %>
+        <% function errorClassFor(param) { if (!locals.errors) return '' ; const e=errors.find(x=> x.path ===
+            param.trim());
+            return e ? `error` : '';
+            }
+            %>
+            <% function errorText(param, initialVal) { if (!locals.errors) return `${initialVal}` ; const
+                e=errors.find(x=>
+                x.path ===
+                param);
+                return e ? `${e.msg}` : `${initialVal}`;
+                }
+                %>
+                <div class="container codeContainer">
+                    <h2>Enter Secret Code</h2>
+                    <p class="codeP">You can enter the secret code here to be able to post on this message board (its on
+                        the github
+                        page).
+                        Also a secret code for admin (only I know it for now... 👀)</p>
+                    <form action="/users/privileges" method="POST">
+                        <div class="inputWrapper">
+                            <input type="text" name="code" placeholder=" " required>
+                            <span class="<%= locals.success? 'blue' : errorClassFor(" code") %>">
+                                <%= errorText("code", locals.success || "Enter Code Here" ) %>
+                            </span>
+
+                        </div>
+
+                        <button class="singUpButton codeButton" type="submit">Submit</button>
+                    </form>
+                </div>
+
+</body>
+
+</html>
+
+<script>
+    let textContent = ["Enter Code Here"];
+    document.querySelectorAll("span").forEach((element, index) => {
+        console.log(element.parentElement);
+        element.parentElement.onclick = () => {
+            element.textContent = textContent[index];
+            element.classList.remove('error');
+            element.classList.remove('blue');
+        }
+    });
+</script>

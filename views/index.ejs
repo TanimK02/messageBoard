@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <%- include ('notoSans') %>
+        <link rel="stylesheet" href="/nav.css">
+        <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+    <%- include('nav') %>
+        <div class="container">
+            <h2>Latest Posts</h2>
+            <% if (posts.length===0) { %>
+                <p class="noPosts">No posts available.</p>
+                <% } else { %>
+                    <ul>
+                        <% posts.forEach(post=> { %>
+                            <li>
+                                <% if (locals.member){ %>
+                                    <div class="creatorInfo">
+                                        <div class="creatorInfo2">
+                                            <p>
+                                                Author:
+                                            </p>
+                                            <p>
+                                                <%= post.author %>
+                                            </p>
+                                        </div>
+                                        <div class="creatorInfo2">
+                                            <p>
+                                                Created At:
+                                            </p>
+                                            <p>
+                                                <%= new Date(post.created_at) .toLocaleDateString('en-US', {
+                                                    month: 'short' , day: 'numeric' , year: 'numeric' })
+                                                    .replace(',', '' ) %>
+                                            </p>
+                                        </div>
+                                        <% if (locals.admin) { %>
+                                            <a href="/posts/deletePost/<%= post.message_id %>"
+                                                class="deleteButton">Delete</a>
+                                            <% } %>
+                                    </div>
+                                    <% } %>
+                                        <p>
+                                            <%= post.body %>
+                                        </p>
+
+                            </li>
+                            <% }) %>
+                    </ul>
+                    <% } %>
+        </div>
+</body>
+
+</html>

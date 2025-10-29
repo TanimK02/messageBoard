@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post</title>
+    <%- include ('notoSans') %>
+        <link rel="stylesheet" href="/nav.css">
+        <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+    <%- include('nav') %>
+        <% function errorClassFor(param) { if (!locals.errors) return '' ; const e=errors.find(x=> x.path ===
+            param.trim());
+            return e ? `error` : '';
+            }
+            %>
+            <% function errorText(param, initialVal) { if (!locals.errors) return `${initialVal}` ; const
+                e=errors.find(x=>
+                x.path ===
+                param);
+                return e ? `${e.msg}` : `${initialVal}`;
+                }
+                %>
+                <div class="container">
+                    <form action="/posts/create" method="POST">
+                        <p>Write Your Message Here:</p>
+                        <input type="hidden" id="content" name="content" placeholder=" " required>
+                        <span class="<%= errorClassFor(" content") %>">
+                            <%= errorText("content", "" ) %>
+                        </span>
+                        <div contenteditable class="inputWrapper editableDiv empty">
+                            <%= locals.content %>
+                        </div>
+                        <button class="singUpButton" type="submit">Send Message</button>
+                    </form>
+                </div>
+</body>
+
+</html>
+
+<script>
+    const textBox = document.querySelector(".editableDiv");
+    const input = document.getElementById("content");
+    const form = document.querySelector("form");
+    form.addEventListener("submit", (e) => {
+        input.value = textBox.textContent.trim();
+    })
+    document.addEventListener("click", (e) => {
+        if (e.target != textBox) {
+            textBox.blur();
+        }
+    });
+</script>
